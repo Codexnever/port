@@ -3,12 +3,16 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Braces,
+  Briefcase,
   Database,
   Github,
+  GitMerge,
   Layers3,
   Linkedin,
+  ListFilter,
   Mail,
   MapPin,
+  Plug,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -41,6 +45,30 @@ const projects = [
   },
   {
     number: "03",
+    title: "IssueScout",
+    label: "Hybrid retrieval + decision reranking",
+    description:
+      "Finds the GitHub issues that actually match what you want to work on. Weaviate hybrid search (BM25 + vector) retrieves candidates, then a Gemini decision model scores each one with a calibrated yes/no probability — and an offline evaluation mode measures whether the reranking actually helped.",
+    tags: ["Weaviate", "Hybrid search", "Gemini", "NDCG", "Next.js"],
+    href: "https://github.com/Codexnever/Issue-Scout",
+    linkLabel: "View on GitHub",
+    icon: ListFilter,
+    featured: false,
+  },
+  {
+    number: "04",
+    title: "AI Job Hunter",
+    label: "Exa-powered job discovery",
+    description:
+      "Discovers AI search and retrieval roles with Exa, deduplicates and saves them in Appwrite, and tracks application status. Match scores are transparent keyword heuristics — a triage signal, not a promise of fit.",
+    tags: ["Exa", "Appwrite", "Next.js", "TypeScript"],
+    href: "https://github.com/Codexnever/ai-job-hunter",
+    linkLabel: "View on GitHub",
+    icon: Briefcase,
+    featured: false,
+  },
+  {
+    number: "05",
     title: "No-Code AI Workflow",
     label: "Visual automation builder",
     description:
@@ -53,16 +81,68 @@ const projects = [
   },
 ]
 
+const openSource = [
+  {
+    repo: "career-ops-hq/career-ops",
+    merged: "15",
+    label: "15 merged pull requests",
+    description:
+      "Sustained contribution to an AI career-ops tool: built and registered the Exa search plugin, hardened the plugin system against unbounded memory, hanging DNS lookups and slow response bodies, and fixed batch-run cleanup and prompt-size caps.",
+    tags: ["Exa plugin", "Plugin system", "Reliability", "Node.js"],
+    href: "https://github.com/career-ops-hq/career-ops/pulls?q=is%3Apr+author%3ACodexnever+is%3Amerged",
+    linkLabel: "See merged PRs",
+    icon: Plug,
+    highlights: [
+      { label: "#6310 Exa plugin registry", href: "https://github.com/career-ops-hq/career-ops/pull/6310" },
+      { label: "#6366 plugin memory bound", href: "https://github.com/career-ops-hq/career-ops/pull/6366" },
+      { label: "#9065 interrupted-run cleanup", href: "https://github.com/career-ops-hq/career-ops/pull/9065" },
+      { label: "career-ops-plugin-exa repo", href: "https://github.com/Codexnever/career-ops-plugin-exa" },
+    ],
+  },
+  {
+    repo: "open-compass/AgentCompass",
+    merged: "5",
+    label: "5 merged pull requests",
+    description:
+      "Evaluation infrastructure for agent benchmarks: the AppWorld benchmark with isolated agent and evaluation images so agent code cannot read ground truth, plus checkpoint recovery, run-info redaction and provenance, and standard errors for metric series.",
+    tags: ["Benchmarks", "Evaluation", "Python", "Docker"],
+    href: "https://github.com/open-compass/AgentCompass/pulls?q=is%3Apr+author%3ACodexnever+is%3Amerged",
+    linkLabel: "See merged PRs",
+    icon: GitMerge,
+    highlights: [
+      { label: "#507 AppWorld benchmark", href: "https://github.com/open-compass/AgentCompass/pull/507" },
+      { label: "#473 standard error", href: "https://github.com/open-compass/AgentCompass/pull/473" },
+      { label: "#435 checkpoint recovery", href: "https://github.com/open-compass/AgentCompass/pull/435" },
+    ],
+  },
+  {
+    repo: "weaviate/typescript-client",
+    merged: "5",
+    label: "5 merged pull requests",
+    description:
+      "TypeScript client internals for a vector database: nearMedia search options and the imu clause, sqrt boost modifier mapping, vector decoding without Node's Buffer, and OIDC token-refresh reliability.",
+    tags: ["Vector search", "TypeScript", "OIDC", "Client internals"],
+    href: "https://github.com/weaviate/typescript-client/pulls?q=is%3Apr+author%3ACodexnever+is%3Amerged",
+    linkLabel: "See merged PRs",
+    icon: Database,
+    highlights: [
+      { label: "#502 nearMedia / imu", href: "https://github.com/weaviate/typescript-client/pull/502" },
+      { label: "#501 sqrt boost", href: "https://github.com/weaviate/typescript-client/pull/501" },
+      { label: "#503 vector decoding", href: "https://github.com/weaviate/typescript-client/pull/503" },
+    ],
+  },
+]
+
 const skillGroups = [
   {
     title: "Retrieval",
     icon: Search,
-    items: ["BM25", "Dense search", "Hybrid search", "HNSW", "Reranking", "NDCG / MRR"],
+    items: ["BM25", "Dense search", "Hybrid search", "HNSW", "Reranking", "NDCG / MRR", "Evaluation"],
   },
   {
     title: "Building",
     icon: Braces,
-    items: ["Next.js", "TypeScript", "React", "Node.js", "REST APIs", "Testing"],
+    items: ["Next.js", "TypeScript", "Python", "React", "Node.js", "Docker", "GitHub Actions", "Testing"],
   },
   {
     title: "Data",
@@ -90,6 +170,7 @@ export default function Home() {
 
           <div className="nav-links">
             <a href="#work">Work</a>
+            <a href="#open-source">Open Source</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </div>
@@ -105,7 +186,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="availability-pill">
             <span className="status-light" aria-hidden="true" />
-            Building in public from Pune, India
+            Building in public from Pune, India · merged PRs in AgentCompass, Weaviate, CareerOps
           </div>
 
           <p className="eyebrow">Search &amp; retrieval engineer · AI search quality</p>
@@ -243,10 +324,69 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="open-source" className="section-frame section-block" aria-labelledby="oss-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">02 / Open source</p>
+            <h2 id="oss-title">Merged work in other people&apos;s codebases.</h2>
+          </div>
+          <p>
+            25 merged pull requests across CareerOps, AgentCompass, and Weaviate&apos;s TypeScript client — plugin
+            systems, benchmark infrastructure, and vector-search client internals, all through maintainer review.
+          </p>
+        </div>
+
+        <div className="oss-grid">
+          {openSource.map((item) => {
+            const Icon = item.icon
+
+            return (
+              <article className="project-card oss-card" key={item.repo}>
+                <div className="project-card-top">
+                  <span className="project-number">{item.repo}</span>
+                  <div className="project-icon">
+                    <Icon aria-hidden="true" />
+                  </div>
+                </div>
+                <div className="oss-count" aria-label={item.label}>
+                  <strong>{item.merged}</strong>
+                  <span>merged PRs</span>
+                </div>
+                <p className="project-label">{item.label}</p>
+                <p className="project-description">{item.description}</p>
+                <div className="tag-row" aria-label={`${item.repo} contribution areas`}>
+                  {item.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <div className="oss-highlights" aria-label={`${item.repo} highlight pull requests`}>
+                  {item.highlights.map((highlight) => (
+                    <a key={highlight.href} href={highlight.href} target="_blank" rel="noreferrer">
+                      {highlight.label}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+                <a href={item.href} target="_blank" rel="noreferrer" className="project-link">
+                  {item.linkLabel}
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </article>
+            )
+          })}
+        </div>
+
+        <p className="oss-in-progress">
+          <strong>Currently open:</strong> the Gaia2 benchmark for AgentCompass (design approved, implementing), 9 open
+          PRs across Weaviate&apos;s client and agent-skills, Firecrawl fixes, and a filed bug in Meta&apos;s ARE
+          dataset revision handling. Open means open — none of that is merged yet.
+        </p>
+      </section>
+
       <section id="about" className="section-frame section-block" aria-labelledby="about-title">
         <div className="about-panel">
           <div className="about-copy">
-            <p className="eyebrow">02 / About</p>
+            <p className="eyebrow">03 / About</p>
             <h2 id="about-title">Learning search by building the missing instruments.</h2>
             <p>
               I started by building web products and kept moving closer to the hard part: deciding which information
@@ -292,7 +432,7 @@ export default function Home() {
               <Sparkles />
             </div>
             <div>
-              <p className="eyebrow">03 / Contact</p>
+              <p className="eyebrow">04 / Contact</p>
               <h2 id="contact-title">Working on search that deserves a debugger?</h2>
               <p>I&apos;d love to hear what you&apos;re building, what is breaking, and which metric refuses to explain why.</p>
             </div>
