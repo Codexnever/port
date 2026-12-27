@@ -84,8 +84,8 @@ const projects = [
 const openSource = [
   {
     repo: "career-ops-hq/career-ops",
-    merged: "15",
-    label: "15 merged pull requests",
+    merged: "16",
+    label: "16 merged pull requests",
     description:
       "Sustained contribution to an AI career-ops tool: built and registered the Exa search plugin, hardened the plugin system against unbounded memory, hanging DNS lookups and slow response bodies, and fixed batch-run cleanup and prompt-size caps.",
     tags: ["Exa plugin", "Plugin system", "Reliability", "Node.js"],
@@ -331,7 +331,7 @@ export default function Home() {
             <h2 id="oss-title">Merged work in other people&apos;s codebases.</h2>
           </div>
           <p>
-            25 merged pull requests across CareerOps, AgentCompass, and Weaviate&apos;s TypeScript client — plugin
+            26 merged pull requests across CareerOps, AgentCompass, and Weaviate&apos;s TypeScript client — plugin
             systems, benchmark infrastructure, and vector-search client internals, all through maintainer review.
           </p>
         </div>
