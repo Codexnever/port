@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Building tools that make retrieval quality visible, measurable, and easier to debug.",
     url: "/",
     siteName: "Chaitanya Kulthe",
-    images: [{ url: "/og-cover-v3.jpg", width: 1200, height: 630, alt: "Chaitanya Kulthe portfolio" }],
+    images: [{ url: "/og-cover-v4.jpg", width: 1200, height: 630, alt: "Chaitanya Kulthe portfolio" }],
     locale: "en_US",
     type: "website",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chaitanya Kulthe | Search & Retrieval Engineer",
     description: "Building tools that make retrieval quality visible, measurable, and easier to debug.",
-    images: ["/og-cover-v3.jpg"],
+    images: ["/og-cover-v4.jpg"],
     creator: "@ChaitanyaK57",
   },
 }
