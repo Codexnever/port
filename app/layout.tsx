@@ -10,7 +10,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-chaitanyas-projects-cb5494a0.vercel.app"),
+  metadataBase: new URL("https://portfolio-three-rosy-39.vercel.app"),
   title: "Chaitanya Kulthe | Search & Retrieval Engineer",
   description:
     "Search and retrieval engineer building evaluation, ranking observability, and search quality tools with Exa, Weaviate, and Cohere. Merged open-source contributions to AgentCompass, Weaviate, and CareerOps.",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Building tools that make retrieval quality visible, measurable, and easier to debug.",
     url: "/",
     siteName: "Chaitanya Kulthe",
-    images: [{ url: "/og-cover-v2.jpg", width: 1200, height: 630, alt: "Chaitanya Kulthe portfolio" }],
+    images: [{ url: "/og-cover-v3.jpg", width: 1200, height: 630, alt: "Chaitanya Kulthe portfolio" }],
     locale: "en_US",
     type: "website",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chaitanya Kulthe | Search & Retrieval Engineer",
     description: "Building tools that make retrieval quality visible, measurable, and easier to debug.",
-    images: ["/og-cover-v2.jpg"],
+    images: ["/og-cover-v3.jpg"],
     creator: "@ChaitanyaK57",
   },
 }
